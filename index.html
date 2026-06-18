@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Career Guidance Chatbot</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f4f4;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.chat-container{
+    width:400px;
+    background:white;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+    overflow:hidden;
+}
+
+.header{
+    background:#4CAF50;
+    color:white;
+    text-align:center;
+    padding:15px;
+    font-size:20px;
+}
+
+.chat-box{
+    height:400px;
+    overflow-y:auto;
+    padding:10px;
+}
+
+.message{
+    margin:10px 0;
+    padding:10px;
+    border-radius:8px;
+}
+
+.user{
+    background:#d1e7dd;
+    text-align:right;
+}
+
+.bot{
+    background:#eeeeee;
+}
+
+.input-area{
+    display:flex;
+}
+
+input{
+    flex:1;
+    padding:12px;
+    border:none;
+    outline:none;
+}
+
+button{
+    background:#4CAF50;
+    color:white;
+    border:none;
+    padding:12px 20px;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="chat-container">
+    <div class="header">AI Career Guidance Bot</div>
+
+    <div class="chat-box" id="chatBox">
+        <div class="message bot">
+            Hello! I am your AI Career Assistant.<br>
+            Tell me your name.
+        </div>
+    </div>
+
+    <div class="input-area">
+        <input type="text" id="userInput" placeholder="Type here...">
+        <button onclick="sendMessage()">Send</button>
+    </div>
+</div>
+
+<script>
+
+let step = 0;
+
+function addMessage(text,type){
+    let chatBox=document.getElementById("chatBox");
+
+    let msg=document.createElement("div");
+    msg.classList.add("message",type);
+    msg.innerHTML=text;
+
+    chatBox.appendChild(msg);
+    chatBox.scrollTop=chatBox.scrollHeight;
+}
+
+function sendMessage(){
+
+    let input=document.getElementById("userInput");
+    let text=input.value.trim();
+
+    if(text==="") return;
+
+    addMessage(text,"user");
+
+    if(step===0){
+        localStorage.setItem("username",text);
+
+        setTimeout(()=>{
+            addMessage(
+            "Nice to meet you, <b>"+text+
+            "</b>! Which field interests you?<br>1. Web Development<br>2. AI/ML<br>3. Data Science",
+            "bot");
+        },500);
+
+        step=1;
+    }
+
+    else if(step===1){
+
+        let reply="";
+
+        if(text.toLowerCase().includes("web") || text==="1"){
+            reply="Learn HTML, CSS, JavaScript, React and Node.js.";
+        }
+        else if(text.toLowerCase().includes("ai") || text==="2"){
+            reply="Learn Python, Machine Learning, Deep Learning and AI Tools.";
+        }
+        else if(text.toLowerCase().includes("data") || text==="3"){
+            reply="Learn Python, SQL, Power BI and Data Analytics.";
+        }
+        else{
+            reply="Please choose Web Development, AI/ML or Data Science.";
+        }
+
+        setTimeout(()=>{
+            addMessage(reply+"<br><br>Do you want a learning roadmap? (yes/no)","bot");
+        },500);
+
+        step=2;
+    }
+
+    else if(step===2){
+
+        if(text.toLowerCase()=="yes"){
+
+            setTimeout(()=>{
+                addMessage(
+                "Roadmap:<br><br>"+
+                "1. Learn Basics<br>"+
+                "2. Build Mini Projects<br>"+
+                "3. Learn Advanced Concepts<br>"+
+                "4. Create Portfolio<br>"+
+                "5. Apply for Internships",
+                "bot");
+            },500);
+        }
+        else{
+            setTimeout(()=>{
+                addMessage("Okay! Feel free to ask again.", "bot");
+            },500);
+        }
+    }
+
+    input.value="";
+}
+
+window.onload=function(){
+
+    let savedName=localStorage.getItem("username");
+
+    if(savedName){
+        addMessage(
+        "Welcome back <b>"+savedName+
+        "</b>! I remember you.",
+        "bot");
+    }
+}
+</script>
+
+</body>
+</html>
